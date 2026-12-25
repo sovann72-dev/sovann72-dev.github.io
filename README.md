@@ -36,16 +36,25 @@ Your application will be available at `http://localhost:5173`.
 
 ## Building for Production
 
-Set `VITE_SITE_URL` to the public origin in your build environment or `.env` file. React Router uses it to bake absolute canonical and language-alternate URLs into the HTML.
-
 ```bash
-VITE_SITE_URL=https://your-domain.example pnpm build
+pnpm build
 pnpm start
 ```
 
-Each build discovers blog slugs from `content/blogs` and writes HTML and route data to `build/client` for English, Khmer, and French. Rebuild after adding or editing a post. Local builds can leave `VITE_SITE_URL` unset and still generate the pages with their titles and descriptions.
+`pnpm build` writes the static site to `build/client`. It discovers blog slugs from `content/blogs` and generates HTML and route data for English, Khmer, and French. `pnpm start` previews the build locally. Rebuild after adding or editing a post.
+
+Set `VITE_SITE_URL` to the public origin to include absolute canonical and language-alternate URLs. To build and preview the site at a repository path, set `VITE_BASE_PATH` for both commands.
+
+```bash
+VITE_BASE_PATH=/portfolio-site VITE_SITE_URL=https://your-user.github.io pnpm build
+VITE_BASE_PATH=/portfolio-site pnpm start
+```
 
 ## Deployment
+
+### GitHub Pages
+
+In the GitHub repository, open **Settings → Pages** and select **GitHub Actions** as the source. Push to `main` or run **Deploy to GitHub Pages** from the Actions tab. The workflow reads the site's origin and base path from GitHub Pages and publishes `build/client`.
 
 ### Docker Deployment
 
@@ -67,18 +76,7 @@ The containerized application can be deployed to any platform that supports Dock
 - Fly.io
 - Railway
 
-### DIY Deployment
-
-Deploy both build directories and install production dependencies with `pnpm install --prod --frozen-lockfile`. The app server serves prerendered documents and handles legacy English redirects, missing routes, and React Router requests that need the server.
-
-```
-├── package.json
-├── pnpm-lock.yaml
-├── pnpm-workspace.yaml
-├── build/
-│   ├── client/    # Static HTML, route data, and assets
-│   └── server/    # Server-side code
-```
+For a local server build, run `pnpm build:server` followed by `pnpm start:server`.
 
 ## Styling
 

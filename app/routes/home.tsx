@@ -12,6 +12,7 @@ import { getPortfolioContent } from "../data/portfolio";
 import { getAllBlogPosts } from "../lib/blogs";
 import {
   DEFAULT_LOCALE,
+  getAppPathname,
   getLocaleFromPathname,
   getPageMetaLinks,
   getPageOrigin,
@@ -32,7 +33,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 }
 
 export function loader({ request, url }: Route.LoaderArgs) {
-  const locale = getLocaleFromPathname(url.pathname);
+  const locale = getLocaleFromPathname(getAppPathname(url));
   return {
     locale,
     origin: getPageOrigin(request),

@@ -8,6 +8,7 @@ import { StoryNav } from "../components/StoryNav";
 import { getPortfolioContent } from "../data/portfolio";
 import { getBlogPostBySlug } from "../lib/blogs";
 import {
+  getAppPathname,
   getLocaleFromPathname,
   getPageMetaLinks,
   getPageOrigin,
@@ -39,7 +40,7 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
 }
 
 export function loader({ params, request, url }: Route.LoaderArgs) {
-  const locale = getLocaleFromPathname(url.pathname);
+  const locale = getLocaleFromPathname(getAppPathname(url));
   const post = getBlogPostBySlug(params.slug, locale);
 
   if (!post) {

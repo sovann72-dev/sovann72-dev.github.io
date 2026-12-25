@@ -5,8 +5,10 @@
   "scripts": {
     "build:start": "pnpm build && pnpm start",
     "build": "react-router build",
+    "build:server": "BUILD_SSR=true react-router build",
     "dev": "react-router dev",
-    "start": "NODE_ENV=production react-router-serve ./build/server/index.js",
+    "start": "vite preview",
+    "start:server": "NODE_ENV=production react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {

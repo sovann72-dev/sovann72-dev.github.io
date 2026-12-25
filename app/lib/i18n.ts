@@ -54,6 +54,10 @@ export function getLocaleFromPathname(pathname: string): Locale {
   return DEFAULT_LOCALE;
 }
 
+export function getAppPathname(url: URL): string {
+  return url.pathname.slice(import.meta.env.BASE_URL.length - 1) || "/";
+}
+
 export function stripLocalePrefix(pathname: string): string {
   const normalized = pathname.startsWith("/") ? pathname : `/${pathname}`;
   const segments = normalized.split("/").filter(Boolean);
@@ -120,8 +124,8 @@ export function getPageMetaLinks(
   if (!origin) return [];
 
   const toHref = (loc: Locale) => {
-    const localized = localizePath(path, loc);
-    return `${origin}${localized === "/" ? "/" : `${localized}/`}`;
+    const localized = localizePath(path, loc).slice(1);
+    return `${origin}${import.meta.env.BASE_URL}${localized ? `${localized}/` : ""}`;
   };
 
   const alternates = locales.map((loc) => ({

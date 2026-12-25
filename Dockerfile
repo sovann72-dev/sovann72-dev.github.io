@@ -10,11 +10,11 @@ FROM dependencies AS build
 RUN pnpm install --frozen-lockfile
 COPY . .
 ARG VITE_SITE_URL
-RUN pnpm build
+RUN pnpm build:server
 
 FROM node:24-alpine
 WORKDIR /app
 COPY package.json ./
 COPY --from=production-dependencies /app/node_modules ./node_modules
 COPY --from=build /app/build ./build
-CMD ["npm", "run", "start"]
+CMD ["npm", "run", "start:server"]

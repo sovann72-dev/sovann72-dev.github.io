@@ -3,6 +3,13 @@ import { Link } from "react-router";
 import { localizePath, type Locale, useLocale } from "../lib/i18n";
 import type { InlineNode, MarkdownBlock } from "../lib/markdown";
 
+function resolveMediaSrc(src: string): string {
+  if (src.startsWith("/")) {
+    return `${import.meta.env.BASE_URL}${src.replace(/^\/+/, "")}`;
+  }
+  return src;
+}
+
 function renderInline(nodes: InlineNode[], locale: Locale) {
   return nodes.map((node, index) => {
     switch (node.type) {
@@ -107,7 +114,7 @@ export function MarkdownContent({
               <figure key={index} className="blog-media">
                 <div className="blog-media-frame">
                   <img
-                    src={block.src}
+                    src={resolveMediaSrc(block.src)}
                     alt={block.alt}
                     loading="lazy"
                     decoding="async"

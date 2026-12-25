@@ -17,17 +17,21 @@ import { getPortfolioContent } from "./data/portfolio";
 import { getLocaleFromPathname, localizePath } from "./lib/i18n";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+  {
+    rel: "icon",
+    type: "image/svg+xml",
+    href: `${import.meta.env.BASE_URL}favicon.svg`,
+  },
   {
     rel: "preload",
-    href: "/fonts/switzer-400.woff2",
+    href: `${import.meta.env.BASE_URL}fonts/switzer-400.woff2`,
     as: "font",
     type: "font/woff2",
     crossOrigin: "anonymous",
   },
   {
     rel: "preload",
-    href: "/fonts/switzer-600.woff2",
+    href: `${import.meta.env.BASE_URL}fonts/switzer-600.woff2`,
     as: "font",
     type: "font/woff2",
     crossOrigin: "anonymous",
