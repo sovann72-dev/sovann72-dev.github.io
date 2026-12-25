@@ -34,7 +34,7 @@ export const RESUME_SKILLS_SHEET_IDLE_URL = skillsSheetIdleUrl;
  * Left half of the hero grid uses pre-rendered 3x Retina WebP sheets for minimal DOM/GPU cost;
  * right half uses actual inline vector SVGs for crisp foreground presentation.
  */
-export const RESUME_SKILLS: readonly ResumeSkill[] = [
+export const RESUME_SKILLS = [
   { id: "react", name: "React", spriteCol: 0, spriteRow: 0, svgKind: "symbol", symbolId: "sk-react" },
   { id: "typescript", name: "TypeScript", spriteCol: 1, spriteRow: 0, svgKind: "symbol", symbolId: "sk-typescript" },
   { id: "nextjs", name: "Next.js", spriteCol: 2, spriteRow: 0, svgKind: "symbol", symbolId: "sk-nextjs" },
@@ -84,7 +84,9 @@ export const RESUME_SKILLS: readonly ResumeSkill[] = [
   { id: "turborepo", name: "Turborepo", spriteCol: 4, spriteRow: 6, svgKind: "symbol", symbolId: "sk-turborepo" },
   { id: "shadcn", name: "shadcn/ui", spriteCol: 5, spriteRow: 6, svgKind: "symbol", symbolId: "sk-shadcn" },
   { id: "openapi", name: "OpenAPI", spriteCol: 6, spriteRow: 6, svgKind: "symbol", symbolId: "sk-openapi" },
-] as const;
+] as const satisfies readonly ResumeSkill[];
+
+export type ResumeSkillName = (typeof RESUME_SKILLS)[number]["name"];
 
 export const RESUME_SKILL_ROW_STRIDE = 11;
 

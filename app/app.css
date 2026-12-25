@@ -1365,6 +1365,14 @@ h1[tabindex="-1"]:focus {
 
 /* ── Section Entrances ── */
 @media screen and (prefers-reduced-motion: no-preference) {
+  .work-chapter {
+    --chapter-enter-opacity: 0;
+  }
+
+  .work-chapter [data-enter-pending] {
+    opacity: 0;
+  }
+
   .chapter-title[data-entered] {
     animation: chapter-enter 650ms var(--ease-quint);
   }
@@ -1376,13 +1384,117 @@ h1[tabindex="-1"]:focus {
 
   @keyframes chapter-enter {
     from {
-      opacity: 0.35;
+      opacity: var(--chapter-enter-opacity, 0.35);
       transform: translateY(1rem);
     }
     to {
       opacity: 1;
       transform: translateY(0);
     }
+  }
+}
+
+/* Selected Work */
+.work-card-wipe {
+  display: none;
+}
+
+@media screen and (hover: hover) and (forced-colors: none) {
+  .work-card {
+    --work-card-bleed: 0.75rem;
+    --work-card-fill: #1a2335;
+    position: relative;
+    isolation: isolate;
+    border-color: transparent;
+  }
+
+  .work-card[data-project="osia"] {
+    --work-card-fill: #363019;
+  }
+
+  .work-card[data-project="lynqify"] {
+    --work-card-fill: #102f5b;
+  }
+
+  .work-card[data-project="tenbox"] {
+    --work-card-fill: #161c58;
+  }
+
+  .work-card[data-project="krubkrong"] {
+    --work-card-fill: #153541;
+  }
+
+  .work-card[data-project="k-inspector-app"] {
+    --work-card-fill: #421d24;
+  }
+
+  .work-card[data-project="wmc-app"] {
+    --work-card-fill: #1b3149;
+  }
+
+  .work-card::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: calc(-1 * var(--work-card-bleed));
+    border-block-start: 1px solid var(--token-line);
+    clip-path: inset(0 var(--work-card-bleed));
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .work-card > .work-card-content :is(.work-card-logo > img, .work-card-stack) {
+    filter: grayscale(1);
+    opacity: 0.65;
+  }
+
+  /* The content sits in the same place on both sides of the wipe. */
+  .work-card-wipe {
+    position: absolute;
+    inset-block: 0 calc(-1 * var(--work-card-bleed));
+    inset-inline: calc(-1 * var(--work-card-bleed));
+    display: flex;
+    flex-direction: column;
+    padding-inline: var(--work-card-bleed);
+    padding-block-end: var(--work-card-bleed);
+    background-color: var(--work-card-fill);
+    clip-path: inset(100% 0 0);
+    pointer-events: none;
+  }
+
+  .work-card:is(:hover, :focus-within)::after,
+  .work-card:is(:hover, :focus-within) .work-card-wipe {
+    clip-path: inset(0);
+  }
+}
+
+@media screen and (hover: hover) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  .work-card {
+    --work-card-wipe-duration: 200ms;
+  }
+
+  .work-card:is(:hover, :focus-within) {
+    --work-card-wipe-duration: 280ms;
+  }
+
+  .work-card::after,
+  .work-card-wipe {
+    transition: clip-path var(--work-card-wipe-duration) var(--ease-quint);
+  }
+}
+
+.work-tech-logo--sprite {
+  background-image: var(--work-tech-sheet);
+  background-repeat: no-repeat;
+  background-size: 700% 700%;
+  background-position:
+    calc(var(--work-tech-col) * 100% / 6)
+    calc(var(--work-tech-row) * 100% / 6);
+}
+
+@media screen {
+  .work-tech-logo--light {
+    filter: brightness(0) invert(1);
   }
 }
 

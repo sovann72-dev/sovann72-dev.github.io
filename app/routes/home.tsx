@@ -63,6 +63,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
+          entry.target.removeAttribute("data-enter-pending");
           entry.target.setAttribute("data-entered", "");
           observer.unobserve(entry.target);
         }
@@ -70,10 +71,21 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
     );
 
-    story
-      .querySelectorAll("[data-story-enter]")
-      .forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const targets = story.querySelectorAll("[data-story-enter]:not([data-entered])");
+    for (const element of targets) {
+      if (element.closest(".work-chapter")) {
+        // Keep work already in the viewport visible during hydration.
+        const { top, bottom } = element.getBoundingClientRect();
+        if (top < window.innerHeight && bottom > 0) continue;
+        element.setAttribute("data-enter-pending", "");
+      }
+      observer.observe(element);
+    }
+
+    return () => {
+      observer.disconnect();
+      targets.forEach((element) => element.removeAttribute("data-enter-pending"));
+    };
   }, [loaderData.locale]);
 
   return (
