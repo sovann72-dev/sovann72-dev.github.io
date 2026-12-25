@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" class="is-booting">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>KINETIK / 04 — Architectural Motion &amp; Mechanism Demo (Anime.js v4)</title>
+  <link rel="preload" href="./fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Boot Intro Blackout Layer (`is-booted` -> `is-intro` -> `is-intro-reveal`) -->
+  <div id="boot-curtain" class="boot-curtain" aria-hidden="true">
+    <div class="boot-readout">
+      <span class="status-dot"></span>
+      <span>KINETIK / 04 · INITIALIZING INSTRUMENT</span>
+    </div>
+  </div>
+
+  <!-- Click-Origin Architectural Tile Transition Canvas (below floating pill nav) -->
+  <canvas id="tile-transition-canvas" class="tile-canvas" aria-hidden="true" hidden></canvas>
+
+  <!-- Feather-Light Top Utility Chrome (`pointer-events: none` shell) -->
+  <header class="top-chrome">
+    <div class="chrome-left">
+      <a href="#index" class="brand-mark chrome-interactive" data-route="index">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>KINETIK / 04</span>
+      </a>
+
+      <div class="chrome-meta chrome-interactive" aria-label="Studio local time">
+        <span class="meta-label">ZURICH</span>
+        <time id="studio-clock" class="tabular">--:--:--</time>
+      </div>
+
+      <nav class="chrome-socials chrome-interactive" aria-label="Quick views">
+        <button type="button" class="hover-underline-swap route-chip" data-route="index" aria-current="page">
+          <span class="label-full">Index</span>
+          <span class="label-short" aria-hidden="true">IX</span>
+        </button>
+        <button type="button" class="hover-underline-swap route-chip" data-route="reel">
+          <span class="label-full">Narrative Reel</span>
+          <span class="label-short" aria-hidden="true">RL</span>
+        </button>
+        <button type="button" class="hover-underline-swap route-chip" data-route="archive">
+          <span class="label-full">Spatial Archive</span>
+          <span class="label-short" aria-hidden="true">AR</span>
+        </button>
+      </nav>
+
+      <button type="button" id="sfx-toggle" class="sfx-chip chrome-interactive" aria-pressed="true"
+        aria-label="Toggle procedural micro-click audio">
+        <span class="sfx-dot" aria-hidden="true"></span>
+        <span data-sfx-label>SFX ON</span>
+      </button>
+    </div>
+
+    <!-- Sticky Top-Right Availability Pill with Scroll-Fold (`is-folded`) + 3D Emblem -->
+    <div class="chrome-right">
+      <button type="button" id="availability-pill" class="availability-pill chrome-interactive"
+        aria-controls="inquiry-panel" aria-expanded="false">
+        <span class="emblem-slot" aria-hidden="true">
+          <!-- Instant SVG fallback before lazy 3D wireframe canvas fades in -->
+          <svg class="emblem-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="16,3 28,16 16,29 4,16" stroke="currentColor" stroke-width="1.1" />
+            <line x1="16" y1="3" x2="16" y2="29" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
+            <line x1="4" y1="16" x2="28" y2="16" stroke="currentColor" stroke-width="0.8" opacity="0.5" />
+          </svg>
+          <canvas id="emblem-3d-canvas" class="emblem-canvas" width="64" height="64" aria-hidden="true"></canvas>
+        </span>
+
+        <span class="pill-copy">
+          <span class="pill-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="pill-primary">Q2 Commissions</span>
+          </span>
+          <span class="pill-secondary">2 slots open · Apr–Jun</span>
+        </span>
+
+        <span class="pill-cta">
+          <span>Inquire</span>
+          <span class="pill-arrow" aria-hidden="true">→</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Primary Receding Stage Wrapper (scales back smoothly when Case-Study Sheet opens) -->
+  <div id="stage-page" class="stage-page">
+    <main id="main-content" class="main-views">
+      <!-- ===============================================================
+             VIEW 01: ARCHITECTURAL INDEX (Hero + Spotlight Grid/List +
+             Capabilities Split Type + Inline Reel Launch + Footer Matrix)
+             =============================================================== -->
+      <div id="view-index" class="route-view is-active" data-view="index">
+        <!-- Scroll-Scrubbed 100svh Hero with Oversized Media & Dark Shade Veil -->
+        <section id="hero-section" class="hero-stage" aria-labelledby="main-heading">
+          <div class="hero-media-frame" aria-hidden="true">
+            <img id="hero-plate-img" class="hero-media-img" alt="" />
+            <div id="hero-shade-veil" class="hero-shade-veil"></div>
+          </div>
+
+          <div class="hero-inner container-grid">
+            <div class="hero-top-meta">
+              <span class="eyebrow">ANIME.JS V4 · MECHANISM DEMO</span>
+              <span class="eyebrow muted">01 / PRECISION INSTRUMENT ARCHITECTURE</span>
+            </div>
+
+            <div class="hero-display-wrap">
+              <h1 id="main-heading" class="hero-title" tabindex="-1">
+                <span class="title-line"><span class="title-line-inner">Structural</span></span>
+                <span class="title-line"><span class="title-line-inner">tension over</span></span>
+                <span class="title-line"><span class="title-line-inner">decoration.</span></span>
+              </h1>
+            </div>
+
+            <div class="hero-bottom-row">
+              <div class="editorial-lead reveal-optical">
+                <span class="lead-eyebrow">THESIS / 00</span>
+                <p class="t-indent lead-body">
+                  Every hairline, crosshair, shutter tile, and acoustic click obeys one physical grammar—silent at rest,
+                  spatially aware on inspection, and calibrated to recede when deep reading begins.
+                </p>
+              </div>
+
+              <div class="hero-actions reveal-optical">
+                <a href="#work-index" class="action-link hover-underline-swap">
+                  Inspect Matrix <span aria-hidden="true">↓</span>
+                </a>
+                <button type="button" class="action-link hover-underline-swap" data-route="reel">
+                  Open Narrative Reel <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="action-link hover-underline-swap" data-route="archive">
+                  Enter 3-Depth Archive <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 01: Hidden-Until-Hovered Spotlight Grid ↔ Expanding Index List -->
+        <section id="work-index" class="band work-band" aria-labelledby="work-heading">
+          <div class="container-grid">
+            <div class="band-header reveal-optical">
+              <div class="band-header-left">
+                <span class="eyebrow">01 / SPATIAL MATRIX</span>
+                <h2 id="work-heading" class="band-title">Selected Systems Index</h2>
+                <p class="band-note">
+                  Hover any plate to extinguish siblings and illuminate the distance-staggered coordinate skeleton.
+                  Click any project to open the receding light-mode dossier.
+                </p>
+              </div>
+
+              <div class="mode-toggle" role="group" aria-label="Project index display mode">
+                <button type="button" class="mode-btn is-active" data-mode="grid" aria-pressed="true">
+                  <span class="mode-dot" aria-hidden="true"></span>
+                  <span>Matrix Grid</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="list" aria-pressed="false">
+                  <span class="mode-dot" aria-hidden="true"></span>
+                  <span>Index List</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Blur-Dissolve Mode Stage -->
+            <div id="work-stage" class="work-stage">
+              <!-- Matrix Mode (4-col asymmetric checkerboard + deliberate empty spacers + Euclidean + crosshairs) -->
+              <div id="spotlight-grid-wrap" class="spotlight-grid-wrap">
+                <div id="spotlight-grid" class="spotlight-grid" role="list">
+                  <!-- Populated by js/main.js -->
+                </div>
+                <div id="grid-crosshairs" class="grid-crosshairs" aria-hidden="true">
+                  <!-- 5x5 intersection '+' markers populated by js/main.js -->
+                </div>
+              </div>
+
+              <!-- Expanding Index List Mode -->
+              <div id="index-list-wrap" class="index-list-wrap" hidden>
+                <div class="index-list-head" aria-hidden="true">
+                  <span>NO.</span>
+                  <span>SYSTEM / STUDY</span>
+                  <span>DISCIPLINE</span>
+                  <span>YEAR</span>
+                </div>
+                <ul id="index-list" class="index-list" role="list">
+                  <!-- Populated by js/main.js -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 02: Interactive Capability Switcher with Oversized Split Display Type -->
+        <section id="capabilities-section" class="band cap-band" aria-labelledby="cap-heading">
+          <div class="container-grid">
+            <div class="band-header reveal-optical">
+              <div class="band-header-left">
+                <span class="eyebrow">02 / MOTION GRAMMAR</span>
+                <h2 id="cap-heading" class="band-title">Four Architectural Laws</h2>
+              </div>
+              <span class="eyebrow muted">HOVER, FOCUS OR SELECT</span>
+            </div>
+
+            <div class="cap-stage">
+              <div class="cap-display-bar" aria-hidden="true">
+                <div id="cap-giant-word" class="cap-giant-word">STRUCTURE</div>
+              </div>
+
+              <div class="cap-layout">
+                <div class="cap-tabs" role="tablist" aria-label="Architectural capabilities" id="cap-tabs">
+                  <!-- Populated by js/main.js -->
+                </div>
+
+                <div class="cap-detail" id="cap-detail" role="tabpanel">
+                  <div class="cap-detail-copy">
+                    <span id="cap-detail-index" class="eyebrow">01 / 04</span>
+                    <h3 id="cap-detail-title" class="cap-detail-title">Spatial Architecture &amp; Grid Systems</h3>
+                    <p id="cap-detail-desc" class="cap-detail-desc"></p>
+                    <ul id="cap-detail-specs" class="cap-spec-list" role="list"></ul>
+                  </div>
+
+                  <div class="cap-visual-frame">
+                    <img id="cap-visual-img" class="cap-visual-img" alt="" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 03: Interactive Mechanism Portals (Direct Click-Origin Tile Transition Launchers) -->
+        <section class="band portal-band" aria-labelledby="portal-heading">
+          <div class="container-grid">
+            <div class="band-header reveal-optical">
+              <div class="band-header-left">
+                <span class="eyebrow">03 / SET-PIECES &amp; TILE TRANSITIONS</span>
+                <h2 id="portal-heading" class="band-title">Full-Viewport Interactive Instruments</h2>
+              </div>
+              <span class="eyebrow muted">CLICK ANYWHERE TO RADIATE TILES FROM POINTER</span>
+            </div>
+
+            <div class="portal-grid">
+              <button type="button" class="portal-card" data-route="reel">
+                <span class="portal-meta">
+                  <span class="eyebrow">VIEW 02 · SNAP-SCROLL REEL</span>
+                  <span class="portal-arrow" aria-hidden="true">↗</span>
+                </span>
+                <span class="portal-title">5-Chapter Stepped Shutter Reel</span>
+                <span class="portal-desc">
+                  Intercepts wheel, swipe, and keyboard arrows to snap cleanly between full-bleed chapters with stepped
+                  tile-flicker swaps and 1.06 → 1.00 settle zoom.
+                </span>
+                <span class="portal-cta">Launch via Click-Origin Tile Wipe →</span>
+              </button>
+
+              <button type="button" class="portal-card" data-route="archive">
+                <span class="portal-meta">
+                  <span class="eyebrow">VIEW 03 · SPATIAL CANVAS</span>
+                  <span class="portal-arrow" aria-hidden="true">↗</span>
+                </span>
+                <span class="portal-title">Infinite 3-Depth Parallax Archive</span>
+                <span class="portal-desc">
+                  Mulberry32 deterministic placement across 0.3×, 0.6×, and 1.0× speed planes wrapping seamlessly in X/Y
+                  with drag throw inertia and FLIP lightbox inspection.
+                </span>
+                <span class="portal-cta">Launch via Click-Origin Tile Wipe →</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 04: Footer Hover-Reveal Matrix (`footer-cells`, 1000ms slow hover fade + floating caption) -->
+        <footer class="site-footer" aria-label="Studio footer">
+          <div class="container-grid">
+            <div class="footer-top">
+              <div class="editorial-lead reveal-optical">
+                <span class="lead-eyebrow">FOOTER MATRIX / 04</span>
+                <p class="t-indent lead-body">
+                  Inspect the four archival plates below—each resolves over a deliberate 1,000ms optical fade with a
+                  detached coordinate caption suspended above its upper edge.
+                </p>
+              </div>
+            </div>
+
+            <div id="footer-cells" class="footer-cells" role="list">
+              <!-- 4 hover-reveal cells populated by js/main.js -->
+            </div>
+
+            <div class="footer-bottom">
+              <div class="footer-col">
+                <span class="eyebrow muted">DISCIPLINE</span>
+                <p class="footer-text">2-Weight Switzer (400 / 500) · Anime.js v4 · Zero-Asset Audio</p>
+              </div>
+
+              <div class="footer-links">
+                <button type="button" class="hover-underline-swap footer-link-btn" data-open-inquiry>
+                  Start Inquiry
+                </button>
+                <button type="button" class="hover-underline-swap footer-link-btn" data-replay-intro>
+                  Replay Boot Intro
+                </button>
+                <button type="button" class="hover-underline-swap footer-link-btn" data-route="reel">
+                  Narrative Reel
+                </button>
+                <button type="button" class="hover-underline-swap footer-link-btn" data-route="archive">
+                  Spatial Archive
+                </button>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ===============================================================
+             VIEW 02: SNAP-SCROLL NARRATIVE REEL (`100svh` Chapter Stage)
+             =============================================================== -->
+      <section id="view-reel" class="route-view reel-view" data-view="reel" aria-labelledby="reel-heading" hidden>
+        <div id="reel-stage" class="reel-stage" tabindex="-1">
+          <!-- Dual background layers for smooth stepped tile-flicker + 1.06->1.00 settle zoom -->
+          <div class="reel-bg-layer" aria-hidden="true">
+            <img id="reel-bg-img" class="reel-bg-img" alt="" />
+            <div id="reel-shutter-grid" class="reel-shutter-grid"></div>
+            <div class="reel-vignette"></div>
+          </div>
+
+          <div class="reel-overlay container-grid">
+            <div class="reel-top-bar">
+              <span id="reel-chapter-code" class="eyebrow">CH.01 — THESIS</span>
+              <span id="reel-counter" class="eyebrow tabular">01 / 05</span>
+            </div>
+
+            <div class="reel-content">
+              <h1 id="reel-heading" class="reel-title" tabindex="-1">
+                Structural tension over surface decoration.
+              </h1>
+              <p id="reel-body" class="reel-body"></p>
+              <div id="reel-metric" class="reel-metric"></div>
+            </div>
+
+            <div class="reel-controls">
+              <div class="reel-dots" id="reel-dots" role="tablist" aria-label="Reel chapters">
+                <!-- Populated by js/main.js -->
+              </div>
+              <div class="reel-nav-btns">
+                <button type="button" id="reel-prev" class="reel-btn" aria-label="Previous chapter">
+                  ← Prev
+                </button>
+                <button type="button" id="reel-next" class="reel-btn" aria-label="Next chapter">
+                  Next →
+                </button>
+                <span class="reel-hint">Wheel · Swipe · ↑↓ · Space</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+             VIEW 03: INFINITE 3-DEPTH PARALLAX SPATIAL ARCHIVE
+             =============================================================== -->
+      <section id="view-archive" class="route-view archive-view" data-view="archive" aria-labelledby="archive-heading"
+        hidden>
+        <div class="archive-hud-bar">
+          <div class="archive-hud-left">
+            <h1 id="archive-heading" class="eyebrow" tabindex="-1">
+              03 / INFINITE 3-DEPTH SPATIAL ARCHIVE (0.3× · 0.6× · 1.0×)
+            </h1>
+            <span id="archive-coords" class="archive-coords tabular">X 0 · Y 0 · INERTIA 0.0</span>
+          </div>
+
+          <div class="archive-hud-actions">
+            <button type="button" id="archive-pause-btn" class="hud-btn">Pause Drift</button>
+            <button type="button" id="archive-reset-btn" class="hud-btn">Reset Origin</button>
+          </div>
+        </div>
+
+        <div id="archive-stage" class="archive-stage" tabindex="0"
+          aria-label="Infinite 3-depth parallax archive canvas. Drag, scroll, or use arrow keys to pan; activate any plate to inspect.">
+          <div class="archive-crosshair-center" aria-hidden="true">+</div>
+          <!-- 18 parallax specimen cards injected by js/archive.js -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===============================================================
+         FLOATING BOTTOM-CENTER MORPHING PILL NAVIGATION & UNIFIED SHEET
+         `view-transition-name: menu-bar` keeps this bolted across routes.
+         Both Menu & Inquiry Panels unfold upward from this exact pill.
+         =============================================================== -->
+  <div id="bottom-dock" class="bottom-dock">
+    <!-- Backdrop click catcher when Menu or Inquiry panel is open -->
+    <div id="dock-scrim" class="dock-scrim" hidden></div>
+
+    <!-- Morphing Menu Panel (unfolds upward via clip-path inset) -->
+    <nav id="menu-panel" class="morph-panel menu-panel" aria-label="Primary navigation" aria-hidden="true">
+      <div class="morph-panel-inner">
+        <div class="panel-header-row">
+          <span class="eyebrow muted">NAVIGATION · UNIFIED CLIP-PATH MORPH</span>
+          <span class="eyebrow muted tabular">640 / 420 MS</span>
+        </div>
+
+        <div class="panel-rule" data-morph-rule></div>
+
+        <ul class="menu-list" role="list">
+          <li class="menu-item-mask" data-morph-item>
+            <button type="button" class="menu-link" data-route="index">
+              <span class="menu-link-idx tabular">01</span>
+              <span class="menu-link-label">Selected Index</span>
+              <span class="menu-link-note">Matrix + List + Capabilities</span>
+            </button>
+          </li>
+          <li class="menu-item-mask" data-morph-item>
+            <button type="button" class="menu-link" data-route="reel">
+              <span class="menu-link-idx tabular">02</span>
+              <span class="menu-link-label">Narrative Reel</span>
+              <span class="menu-link-note">Snap-Scroll + Tile Flicker</span>
+            </button>
+          </li>
+          <li class="menu-item-mask" data-morph-item>
+            <button type="button" class="menu-link" data-route="archive">
+              <span class="menu-link-idx tabular">03</span>
+              <span class="menu-link-label">Spatial Archive</span>
+              <span class="menu-link-note">3-Depth Parallax + FLIP</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="panel-rule" data-morph-rule></div>
+
+        <div class="menu-footer-actions">
+          <div class="menu-item-mask" data-morph-item>
+            <button type="button" class="menu-sub-action hover-underline-swap" data-open-inquiry>
+              Open Inquiry Sheet →
+            </button>
+          </div>
+          <div class="menu-item-mask" data-morph-item>
+            <button type="button" class="menu-sub-action hover-underline-swap" data-replay-intro>
+              Replay Boot Intro
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Unified Inquiry / Contact Sheet (Exact same upward clip-path morph grammar) -->
+    <section id="inquiry-panel" class="morph-panel inquiry-panel" aria-labelledby="inquiry-heading" aria-hidden="true">
+      <div class="morph-panel-inner">
+        <div class="panel-header-row">
+          <span class="eyebrow"><span class="status-dot" aria-hidden="true"></span> DIRECT COMMISSION BRIEF</span>
+          <button type="button" class="panel-close-text" data-close-dock>Close [Esc]</button>
+        </div>
+
+        <div class="panel-rule" data-morph-rule></div>
+
+        <h2 id="inquiry-heading" class="inquiry-title menu-item-mask" data-morph-item>
+          <span>Send a project brief</span>
+        </h2>
+
+        <form id="inquiry-form" class="inquiry-form" novalidate>
+          <div class="form-field menu-item-mask" data-morph-item>
+            <label for="inq-name">Your name</label>
+            <input id="inq-name" name="name" type="text" autocomplete="name" required placeholder="Elena Vance" />
+          </div>
+
+          <div class="form-field menu-item-mask" data-morph-item>
+            <label for="inq-email">Work email</label>
+            <input id="inq-email" name="email" type="email" autocomplete="email" required
+              placeholder="elena@studio.ch" />
+          </div>
+
+          <div class="form-field menu-item-mask" data-morph-item>
+            <label for="inq-scope">Scope &amp; timeline</label>
+            <textarea id="inq-scope" name="scope" rows="3" required
+              placeholder="Interactive web architecture, Q2 launch..."></textarea>
+          </div>
+
+          <div class="form-footer menu-item-mask" data-morph-item>
+            <p id="inquiry-status" class="inquiry-status" aria-live="polite">
+              Mirrors menu clip-path grammar (640ms open / 420ms close).
+            </p>
+            <button type="submit" class="inquiry-submit">Dispatch Brief →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Always-Visible Bottom-Center Pill Trigger Bar -->
+    <div class="pill-bar" role="region" aria-label="Floating navigation bar">
+      <button type="button" class="pill-route-status" data-route="index" aria-label="Return to index">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="dock-current-route">01 · INDEX</span>
+      </button>
+
+      <button type="button" id="menu-toggle-btn" class="pill-toggle-btn" aria-controls="menu-panel"
+        aria-expanded="false">
+        <span class="pill-label-slot" aria-hidden="true">
+          <span class="pill-label-text is-menu">Menu</span>
+          <span class="pill-label-text is-close">Close</span>
+        </span>
+        <span class="visually-hidden" id="menu-toggle-sr">Toggle navigation menu</span>
+
+        <span class="pill-hamburger" aria-hidden="true">
+          <span class="ham-line ham-line-1"></span>
+          <span class="ham-line ham-line-2"></span>
+          <span class="ham-line ham-line-3"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===============================================================
+         RECEDING-PAGE LIGHT-MODE CASE STUDY SHEET (Native `<dialog>`)
+         Enters from side informed by click X; `#stage-page` scales back.
+         =============================================================== -->
+  <dialog id="case-study-dialog" class="case-dialog" closedby="any" aria-labelledby="case-title">
+    <article id="case-sheet" class="case-sheet">
+      <header class="case-sticky-bar">
+        <div class="case-breadcrumb">
+          <span class="case-crumb-root">Index</span>
+          <span aria-hidden="true">/</span>
+          <span id="case-crumb-current">01 — Project</span>
+        </div>
+
+        <div class="case-bar-right">
+          <span id="case-figure-counter" class="case-counter tabular" aria-live="off">001 / 004</span>
+          <button type="button" id="case-close-btn" class="case-close-btn" autofocus>
+            Close <span class="case-esc" aria-hidden="true">[Esc]</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="case-scroll" class="case-scroll">
+        <div class="case-hero">
+          <div class="case-meta-strip">
+            <span id="case-client" class="case-eyebrow">CLIENT</span>
+            <span id="case-discipline" class="case-eyebrow">DISCIPLINE</span>
+            <span id="case-year" class="case-eyebrow tabular">2026</span>
+          </div>
+
+          <h1 id="case-title" class="case-title">Project Title</h1>
+
+          <div class="case-lead-block">
+            <span class="case-lead-eyebrow">DOSSIER</span>
+            <p id="case-summary" class="t-indent case-summary"></p>
+          </div>
+
+          <dl id="case-metrics" class="case-metrics"></dl>
+        </div>
+
+        <figure class="case-cover-figure" data-figure-index="1">
+          <div class="case-cover-frame">
+            <img id="case-cover-img" alt="" />
+          </div>
+          <figcaption id="case-cover-caption" class="case-caption"></figcaption>
+        </figure>
+
+        <div id="case-narrative" class="case-narrative"></div>
+
+        <div id="case-plates" class="case-plates"></div>
+
+        <footer class="case-sheet-footer">
+          <button type="button" id="case-next-btn" class="case-next-btn">
+            <span class="case-eyebrow">NEXT SYSTEM</span>
+            <span id="case-next-title" class="case-next-title">Next Project →</span>
+          </button>
+        </footer>
+      </div>
+    </article>
+  </dialog>
+
+  <!-- ===============================================================
+         SPATIAL ARCHIVE FLIP LIGHTBOX (Native `<dialog>`)
+         =============================================================== -->
+  <dialog id="archive-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-top" data-lightbox-chrome>
+        <span id="lightbox-meta" data-lightbox-meta class="eyebrow">ARC-01</span>
+        <button type="button" class="lightbox-close" data-lightbox-close autofocus>
+          Close [Esc]
+        </button>
+      </div>
+
+      <figure class="lightbox-figure">
+        <img data-lightbox-img class="lightbox-img" alt="" />
+        <figcaption class="lightbox-caption" data-lightbox-chrome>
+          <h1 id="lightbox-title" data-lightbox-title class="lightbox-title">Specimen</h1>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
