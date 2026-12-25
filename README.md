@@ -6,7 +6,7 @@ A modern, production-ready template for building full-stack React applications u
 
 ## Features
 
-- 🚀 Server-side rendering
+- 🚀 Static generation for the home pages, blog indexes, and blog posts
 - ⚡️ Hot Module Replacement (HMR)
 - 📦 Asset bundling and optimization
 - 🔄 Data loading and mutations
@@ -21,7 +21,7 @@ A modern, production-ready template for building full-stack React applications u
 Install the dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### Development
@@ -29,18 +29,21 @@ npm install
 Start the development server with HMR:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Your application will be available at `http://localhost:5173`.
 
 ## Building for Production
 
-Create a production build:
+Set `VITE_SITE_URL` to the public origin in your build environment or `.env` file. React Router uses it to bake absolute canonical and language-alternate URLs into the HTML.
 
 ```bash
-npm run build
+VITE_SITE_URL=https://your-domain.example pnpm build
+pnpm start
 ```
+
+Each build discovers blog slugs from `content/blogs` and writes HTML and route data to `build/client` for English, Khmer, and French. Rebuild after adding or editing a post. Local builds can leave `VITE_SITE_URL` unset and still generate the pages with their titles and descriptions.
 
 ## Deployment
 
@@ -49,7 +52,7 @@ npm run build
 To build and run using Docker:
 
 ```bash
-docker build -t my-app .
+docker build --build-arg VITE_SITE_URL=https://your-domain.example -t my-app .
 
 # Run the container
 docker run -p 3000:3000 my-app
@@ -66,15 +69,14 @@ The containerized application can be deployed to any platform that supports Dock
 
 ### DIY Deployment
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
+Deploy both build directories and install production dependencies with `pnpm install --prod --frozen-lockfile`. The app server serves prerendered documents and handles legacy English redirects, missing routes, and React Router requests that need the server.
 
 ```
 ├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
 ├── build/
-│   ├── client/    # Static assets
+│   ├── client/    # Static HTML, route data, and assets
 │   └── server/    # Server-side code
 ```
 

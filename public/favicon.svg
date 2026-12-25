@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Grid2x2Icon by Hugeicons, MIT. https://github.com/hugeicons/hugeicons -->
+  <rect width="64" height="64" fill="#2A5CD7"/>
+  <svg x="10" y="10" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F7F8FA" stroke-width="1.75" stroke-linejoin="round">
+    <path d="M4.31802 19.682C5.63604 21 7.75736 21 12 21C16.2426 21 18.364 21 19.682 19.682C21 18.364 21 16.2426 21 12C21 7.75736 21 5.63604 19.682 4.31802C18.364 3 16.2426 3 12 3C7.75736 3 5.63604 3 4.31802 4.31802C3 5.63604 3 7.75736 3 12C3 16.2426 3 18.364 4.31802 19.682Z"/>
+    <path d="M12 3V21M21.0059 11.9941H3.00586" stroke-linecap="round"/>
+  </svg>
+</svg>
