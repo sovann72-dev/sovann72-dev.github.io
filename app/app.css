@@ -1451,12 +1451,11 @@ h1[tabindex="-1"]:focus {
   /* The content sits in the same place on both sides of the wipe. */
   .work-card-wipe {
     position: absolute;
-    inset-block: 0 calc(-1 * var(--work-card-bleed));
+    inset-block: 0;
     inset-inline: calc(-1 * var(--work-card-bleed));
     display: flex;
     flex-direction: column;
     padding-inline: var(--work-card-bleed);
-    padding-block-end: var(--work-card-bleed);
     background-color: var(--work-card-fill);
     clip-path: inset(100% 0 0);
     pointer-events: none;

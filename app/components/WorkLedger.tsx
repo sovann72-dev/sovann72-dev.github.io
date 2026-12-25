@@ -37,12 +37,12 @@ export function WorkLedger() {
         </h2>
 
         {work.entries.length ? (
-          <ul className="mt-10 grid gap-y-8 md:grid-cols-2 md:gap-x-16 md:gap-y-10 lg:mt-14">
+          <ul className="mt-10 grid md:grid-cols-2 md:gap-x-16 lg:mt-14">
             {work.entries.map((entry, index) => {
               const logo = workLogos[entry.id];
               const technologies = WORK_TECHNOLOGIES[entry.id];
               const details = (
-                <div className="work-card-content flex min-w-0 flex-1 flex-col pt-5">
+                <div className="work-card-content flex min-w-0 flex-1 flex-col pt-5 pb-3">
                   <div className="flex items-start gap-3 sm:gap-4">
                     <span
                       aria-hidden="true"
