@@ -3,15 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:start": "pnpm build && pnpm start",
     "build": "react-router build",
     "dev": "react-router dev",
-    "start": "react-router-serve ./build/server/index.js",
+    "start": "NODE_ENV=production react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
+    "@carbon/icons-react": "^11.94.0",
     "@react-router/node": "^8.5.4",
     "@react-router/serve": "^8.5.4",
     "isbot": "^5.1.36",
+    "motion": "^15.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.4"
@@ -25,5 +28,13 @@
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
     "vite": "^8.0.3"
-  }
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.29.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.29.0"
 }
