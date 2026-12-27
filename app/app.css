@@ -837,10 +837,14 @@ h1[tabindex="-1"]:focus {
 }
 
 /* ── Home Hero Kinetic Swiss Grid ── */
-.hero-chapter {
+.hero-chapter,
+.blog-post-hero {
   --hero-cell: 4.5rem;
   --hero-skill-slot: 2.35rem;
   --hero-skill-opacity: 0.23;
+}
+
+.hero-chapter {
   min-block-size: clamp(28rem, 64svh, 42rem);
 }
 
@@ -1178,7 +1182,8 @@ h1[tabindex="-1"]:focus {
     opacity: 0.72;
   }
 
-  .hero-chapter {
+  .hero-chapter,
+  .blog-post-hero {
     --hero-skill-opacity: 0.15;
   }
 
@@ -1393,7 +1398,7 @@ h1[tabindex="-1"]:focus {
 }
 
 .blog-post-hero-shell {
-  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4.5vw, 3.5rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3.75rem, 5vw, 4rem);
 }
 
 .blog-post-body-shell {

@@ -174,10 +174,12 @@ export function HeroGridBackdrop({
   sectionRef,
   pauseLabel = "Pause background motion",
   playLabel = "Play background motion",
+  showSkills = true,
 }: {
   sectionRef: RefObject<HTMLElement | null>;
   pauseLabel?: string;
   playLabel?: string;
+  showSkills?: boolean;
 }) {
   const [userPaused, setUserPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -193,11 +195,13 @@ export function HeroGridBackdrop({
 
   const isPaused = userPaused || !isVisible || isDocumentHidden;
 
-  preload(RESUME_SKILLS_SHEET_COLOR_URL, {
-    as: "image",
-    fetchPriority: "low",
-    media: "(hover: hover) and (pointer: fine) and (forced-colors: none)",
-  });
+  if (showSkills) {
+    preload(RESUME_SKILLS_SHEET_COLOR_URL, {
+      as: "image",
+      fetchPriority: "low",
+      media: "(hover: hover) and (pointer: fine) and (forced-colors: none)",
+    });
+  }
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -226,6 +230,7 @@ export function HeroGridBackdrop({
   }, []);
 
   useEffect(() => {
+    if (!showSkills) return;
     const stage = stageRef.current;
     const probe = cellProbeRef.current;
     if (!stage || !probe) return;
@@ -247,7 +252,7 @@ export function HeroGridBackdrop({
     observer.observe(stage);
     observer.observe(probe);
     return () => observer.disconnect();
-  }, []);
+  }, [showSkills]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -262,24 +267,26 @@ export function HeroGridBackdrop({
     }
 
     const slots: PainterSlot[] = [];
-    for (const root of painterRootsRef.current) {
-      if (!root) continue;
-      const clip = root.firstElementChild as HTMLSpanElement | null;
-      const inner = clip?.firstElementChild as HTMLSpanElement | null;
-      const icon = inner?.firstElementChild as HTMLSpanElement | null;
-      const vector = inner?.querySelector("use");
-      if (clip && inner && icon && vector) {
-        slots.push({
-          root,
-          clip,
-          inner,
-          icon,
-          vector,
-          cellKey: null,
-          clipAnim: null,
-          innerAnim: null,
-          lastUsed: 0,
-        });
+    if (showSkills) {
+      for (const root of painterRootsRef.current) {
+        if (!root) continue;
+        const clip = root.firstElementChild as HTMLSpanElement | null;
+        const inner = clip?.firstElementChild as HTMLSpanElement | null;
+        const icon = inner?.firstElementChild as HTMLSpanElement | null;
+        const vector = inner?.querySelector("use");
+        if (clip && inner && icon && vector) {
+          slots.push({
+            root,
+            clip,
+            inner,
+            icon,
+            vector,
+            cellKey: null,
+            clipAnim: null,
+            innerAnim: null,
+            lastUsed: 0,
+          });
+        }
       }
     }
 
@@ -301,7 +308,7 @@ export function HeroGridBackdrop({
       }
     };
 
-    if (!hoverQuery.matches || !finePointerQuery.matches || slots.length === 0) {
+    if (!hoverQuery.matches || !finePointerQuery.matches || (showSkills && slots.length === 0)) {
       stage.dataset.pointer = "idle";
       resetAllSlots();
       return;
@@ -310,6 +317,9 @@ export function HeroGridBackdrop({
     const showCrosshair = !isPaused && !reducedMotionQuery.matches;
     if (!showCrosshair) {
       stage.dataset.pointer = "idle";
+      if (!showSkills) {
+        return;
+      }
     }
 
     let cellPx = probe.getBoundingClientRect().width || 72;
@@ -404,20 +414,24 @@ export function HeroGridBackdrop({
     };
 
     const trackHoveredCell = (col: number | null, row: number | null) => {
+      if (!showSkills) return;
       const key = col === null || row === null ? null : `${col}:${row}`;
       if (key === hoveredCellKey) return;
 
       hoveredCellKey = key;
       window.clearTimeout(hoverTimer);
-      if (activeSlot) {
-        deactivateSlot(activeSlot);
+      if (col === null || row === null) {
+        if (activeSlot) deactivateSlot(activeSlot);
         activeSlot = null;
+        return;
       }
-      if (col !== null && row !== null) {
-        hoverTimer = window.setTimeout(() => {
-          activateCell(col, row);
-        }, PAINTER_HOVER_DELAY_MS);
-      }
+
+      // Keep the current logo revealed while the pointer settles in the next cell.
+      if (activeSlot?.cellKey === key) return;
+      hoverTimer = window.setTimeout(() => {
+        if (activeSlot) deactivateSlot(activeSlot);
+        activateCell(col, row);
+      }, PAINTER_HOVER_DELAY_MS);
     };
 
     const measure = () => {
@@ -512,12 +526,13 @@ export function HeroGridBackdrop({
       section.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("scroll", onScroll);
       if (frameId !== null) window.cancelAnimationFrame(frameId);
+      window.clearTimeout(hoverTimer);
       activeSlot = null;
       trackHoveredCell(null, null);
       resetAllSlots();
       stage.dataset.pointer = "idle";
     };
-  }, [isPaused, sectionRef]);
+  }, [isPaused, sectionRef, showSkills]);
 
   return (
     <>
@@ -528,10 +543,12 @@ export function HeroGridBackdrop({
         data-pointer="idle"
         aria-hidden="true"
         style={
-          {
-            "--hero-skill-idle-sheet": `url(${RESUME_SKILLS_SHEET_IDLE_URL})`,
-            "--hero-skill-color-sheet": `url(${RESUME_SKILLS_SHEET_COLOR_URL})`,
-          } as CSSProperties
+          showSkills
+            ? ({
+                "--hero-skill-idle-sheet": `url(${RESUME_SKILLS_SHEET_IDLE_URL})`,
+                "--hero-skill-color-sheet": `url(${RESUME_SKILLS_SHEET_COLOR_URL})`,
+              } as CSSProperties)
+            : undefined
         }
       >
         <div ref={cellProbeRef} className="hero-grid-probe" />
@@ -553,11 +570,7 @@ export function HeroGridBackdrop({
             />
           ))}
 
-          <HeroSkillGrid cols={gridDims.cols} rows={gridDims.rows} />
-
-          <div ref={crosshairXRef} className="hero-grid-crosshair hero-grid-crosshair--x" />
-          <div ref={crosshairYRef} className="hero-grid-crosshair hero-grid-crosshair--y" />
-          <div ref={reticleRef} className="hero-grid-reticle" />
+          {showSkills && <HeroSkillGrid cols={gridDims.cols} rows={gridDims.rows} />}
 
           {GRID_NODES.map((node, index) => (
             <span
@@ -590,26 +603,34 @@ export function HeroGridBackdrop({
           ))}
         </div>
 
-        <div className="hero-skill-painters">
-          {PAINTER_POOL_INDICES.map((slotIndex) => (
-            <div
-              key={slotIndex}
-              ref={(node) => {
-                painterRootsRef.current[slotIndex] = node;
-              }}
-              className="hero-skill-painter"
-              data-active="false"
-            >
-              <span className="hero-skill-painter-clip">
-                <span className="hero-skill-painter-inner">
-                  <span className="hero-skill-mark" />
-                  <svg className="hero-skill-vector" viewBox="0 0 1 1">
-                    <use width="1" height="1" />
-                  </svg>
+        {showSkills && (
+          <div className="hero-skill-painters">
+            {PAINTER_POOL_INDICES.map((slotIndex) => (
+              <div
+                key={slotIndex}
+                ref={(node) => {
+                  painterRootsRef.current[slotIndex] = node;
+                }}
+                className="hero-skill-painter"
+                data-active="false"
+              >
+                <span className="hero-skill-painter-clip">
+                  <span className="hero-skill-painter-inner">
+                    <span className="hero-skill-mark" />
+                    <svg className="hero-skill-vector" viewBox="0 0 1 1">
+                      <use width="1" height="1" />
+                    </svg>
+                  </span>
                 </span>
-              </span>
-            </div>
-          ))}
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="hero-grid-layer">
+          <div ref={crosshairXRef} className="hero-grid-crosshair hero-grid-crosshair--x" />
+          <div ref={crosshairYRef} className="hero-grid-crosshair hero-grid-crosshair--y" />
+          <div ref={reticleRef} className="hero-grid-reticle" />
         </div>
 
         <div className="hero-grid-veil" />

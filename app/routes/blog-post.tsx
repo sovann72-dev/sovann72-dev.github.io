@@ -1,7 +1,9 @@
 import { ArrowLeft } from "@carbon/icons-react";
+import { useRef } from "react";
 import { data, Link } from "react-router";
 import type { Route } from "./+types/blog-post";
 import { HeadingGradientText } from "../components/GradientText";
+import { HeroGridBackdrop } from "../components/HeroGridBackdrop";
 import { MarkdownContent } from "../components/MarkdownContent";
 import { SiteFooter } from "../components/SiteFooter";
 import { StoryNav } from "../components/StoryNav";
@@ -56,7 +58,8 @@ export function loader({ params, request, url }: Route.LoaderArgs) {
 
 export default function BlogPostPage({ loaderData }: Route.ComponentProps) {
   const { locale, post } = loaderData;
-  const blogsCopy = getPortfolioContent(locale).blogs;
+  const heroRef = useRef<HTMLElement>(null);
+  const { blogs: blogsCopy, hero: heroCopy } = getPortfolioContent(locale);
   const isPublished = post.status === "published";
   const blogsIndexPath = localizePath("/blogs", locale);
   const contentLang = post.isFallback ? post.contentLocale : undefined;
@@ -70,8 +73,18 @@ export default function BlogPostPage({ loaderData }: Route.ComponentProps) {
 
       <main className="flex-1">
         <article>
-          <header className="blog-post-hero border-b border-line">
-            <div className="blog-post-hero-shell">
+          <header
+            ref={heroRef}
+            className="blog-post-hero relative isolate overflow-x-clip border-b border-line"
+          >
+            <HeroGridBackdrop
+              sectionRef={heroRef}
+              pauseLabel={heroCopy.pauseMotion}
+              playLabel={heroCopy.playMotion}
+              showSkills={false}
+            />
+
+            <div className="blog-post-hero-shell relative z-10 w-full">
               <Link
                 to={blogsIndexPath}
                 className="u-link label inline-flex min-h-10 items-center gap-2 text-muted hover:text-fg"
