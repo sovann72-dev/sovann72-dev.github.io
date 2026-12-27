@@ -1409,27 +1409,32 @@ h1[tabindex="-1"]:focus {
 
 /* ── Section Entrances ── */
 @media screen and (prefers-reduced-motion: no-preference) {
-  .work-chapter {
+  :is([data-story-enter="reveal"], [data-story-enter="stagger"]) {
     --chapter-enter-opacity: 0;
   }
 
-  .work-chapter [data-enter-pending] {
+  [data-enter-pending]:not(:focus-within) {
     opacity: 0;
+  }
+
+  [data-story-enter="stagger"]:focus-within {
+    --chapter-enter-opacity: 1;
+    --chapter-enter-offset: 0rem;
   }
 
   .chapter-title[data-entered] {
     animation: chapter-enter 650ms var(--ease-quint);
   }
 
-  .work-card[data-entered] {
-    --work-card-delay: min(360ms, calc(var(--work-card-order) * 120ms));
-    animation: chapter-enter 600ms var(--ease-quint) var(--work-card-delay) backwards;
+  [data-story-enter="stagger"][data-entered] {
+    --chapter-enter-delay: min(360ms, calc(var(--enter-order) * 120ms));
+    animation: chapter-enter 600ms var(--ease-quint) var(--chapter-enter-delay) backwards;
   }
 
   @keyframes chapter-enter {
     from {
       opacity: var(--chapter-enter-opacity, 0.35);
-      transform: translateY(1rem);
+      transform: translateY(var(--chapter-enter-offset, 1rem));
     }
     to {
       opacity: 1;
@@ -1827,7 +1832,7 @@ h1[tabindex="-1"]:focus {
   }
 
   .blog-list[data-stagger="entered"] .blog-list-item {
-    --blog-item-delay: calc(var(--blog-item-order) * 120ms);
+    --blog-item-delay: calc(var(--enter-order) * 120ms);
     animation: blog-item-enter 560ms var(--ease-quint) var(--blog-item-delay) backwards;
   }
 

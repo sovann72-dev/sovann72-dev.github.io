@@ -73,8 +73,9 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
     const targets = story.querySelectorAll("[data-story-enter]:not([data-entered])");
     for (const element of targets) {
-      if (element.closest(".work-chapter")) {
-        // Keep work already in the viewport visible during hydration.
+      const entrance = element.getAttribute("data-story-enter");
+      if (entrance === "reveal" || entrance === "stagger") {
+        // Keep content already in the viewport visible during hydration.
         const { top, bottom } = element.getBoundingClientRect();
         if (top < window.innerHeight && bottom > 0) continue;
         element.setAttribute("data-enter-pending", "");

@@ -29,10 +29,10 @@ export function WorkLedger() {
     <section
       id="work"
       tabIndex={-1}
-      className="work-chapter scroll-mt-14 border-b border-line"
+      className="scroll-mt-14 border-b border-line"
     >
       <div className="chapter-shell">
-        <h2 className="chapter-title" data-story-enter>
+        <h2 className="chapter-title" data-story-enter="reveal">
           {work.title}
         </h2>
 
@@ -135,9 +135,9 @@ export function WorkLedger() {
                 <li
                   key={entry.id}
                   className="work-card flex min-w-0 flex-col border-t border-line"
-                  style={{ "--work-card-order": index % 2 } as CSSProperties}
+                  style={{ "--enter-order": index % 2 } as CSSProperties}
                   data-project={entry.id}
-                  data-story-enter
+                  data-story-enter="stagger"
                 >
                   {details}
                   <div className="work-card-wipe" aria-hidden="true" inert>

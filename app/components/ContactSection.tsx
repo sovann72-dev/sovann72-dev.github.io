@@ -1,5 +1,5 @@
 import { ArrowUpRight, Checkmark, Copy, Warning } from "@carbon/icons-react";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { getPortfolioContent } from "../data/portfolio";
 import { useLocale } from "../lib/i18n";
 
@@ -9,12 +9,14 @@ function ContactMethod({
   copyAria,
   copiedMessage,
   failedMessage,
+  revealOrder,
 }: {
   href: string;
   value: string;
   copyAria: string;
   copiedMessage: string;
   failedMessage: string;
+  revealOrder: number;
 }) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timerRef = useRef<number | null>(null);
@@ -50,7 +52,11 @@ function ContactMethod({
   }[status];
 
   return (
-    <div className="contact-method">
+    <div
+      className="contact-method"
+      data-story-enter="stagger"
+      style={{ "--enter-order": revealOrder } as CSSProperties}
+    >
       <a href={href} lang="en" className="contact-value">
         {value}
       </a>
@@ -83,7 +89,7 @@ export function ContactSection() {
   return (
     <section id="contact" tabIndex={-1} className="contact-chapter scroll-mt-14">
       <div className="chapter-shell">
-        <h2 className="chapter-title" data-story-enter>
+        <h2 className="chapter-title" data-story-enter="reveal">
           {contact.title}
         </h2>
 
@@ -94,6 +100,7 @@ export function ContactSection() {
             copyAria={contact.email.copyAria}
             copiedMessage={contact.email.copied}
             failedMessage={contact.email.failed}
+            revealOrder={0}
           />
           <ContactMethod
             href={`tel:${siteMeta.phone.replaceAll(" ", "")}`}
@@ -101,10 +108,15 @@ export function ContactSection() {
             copyAria={contact.phone.copyAria}
             copiedMessage={contact.phone.copied}
             failedMessage={contact.phone.failed}
+            revealOrder={1}
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div
+          className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
+          data-story-enter="stagger"
+          style={{ "--enter-order": 2 } as CSSProperties}
+        >
           <p className="text-sm text-muted">
             {siteMeta.location}
             {siteMeta.availability ? ` · ${siteMeta.availability}` : ""}

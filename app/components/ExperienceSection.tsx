@@ -1,4 +1,5 @@
 import { Download } from "@carbon/icons-react";
+import type { CSSProperties } from "react";
 import asurraaLogo from "../assets/experience/asurraa.webp?no-inline";
 import krubkrongLogo from "../assets/experience/krubkrong.webp?no-inline";
 import lynqifyLogo from "../assets/experience/lynqify.webp?no-inline";
@@ -33,13 +34,13 @@ export function ExperienceSection() {
       className="scroll-mt-14 border-b border-line"
     >
       <div className="chapter-shell">
-        <h2 className="chapter-title" data-story-enter>
+        <h2 className="chapter-title" data-story-enter="reveal">
           {title}
         </h2>
 
         <div className="mt-10 grid gap-y-12 lg:mt-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-x-16">
           <ol className="experience-list divide-y divide-line border-y border-line">
-            {entries.map((job) => {
+            {entries.map((job, index) => {
               const details = (
                 <>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -63,6 +64,8 @@ export function ExperienceSection() {
                   key={`${job.companyId}-${job.dates}`}
                   className="experience-entry"
                   data-company={job.companyId}
+                  data-story-enter="stagger"
+                  style={{ "--enter-order": index } as CSSProperties}
                 >
                   <div className="py-5">{details}</div>
                   <div className="experience-wipe" aria-hidden="true" inert>
@@ -87,7 +90,10 @@ export function ExperienceSection() {
           </ol>
 
           <div className="space-y-8">
-            <div>
+            <div
+              data-story-enter="stagger"
+              style={{ "--enter-order": 1 } as CSSProperties}
+            >
               <h3 className="label">{educationHeading}</h3>
               <ul className="mt-3 space-y-4">
                 {education.map((item) => (
@@ -101,7 +107,11 @@ export function ExperienceSection() {
               </ul>
             </div>
 
-            <dl className="space-y-4">
+            <dl
+              className="space-y-4"
+              data-story-enter="stagger"
+              style={{ "--enter-order": 2 } as CSSProperties}
+            >
               {skills.map((item) => (
                 <div key={item.label}>
                   <dt className="label">{item.label}</dt>
@@ -112,7 +122,11 @@ export function ExperienceSection() {
               ))}
             </dl>
 
-            <div className="no-print">
+            <div
+              className="no-print"
+              data-story-enter="stagger"
+              style={{ "--enter-order": 3 } as CSSProperties}
+            >
               <h3 className="label">{resume.label}</h3>
               <div className="mt-3">
                 <a

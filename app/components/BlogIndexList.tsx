@@ -12,11 +12,13 @@ export function BlogIndexList({
   posts,
   headingLevel = "h3",
   showDescription = true,
+  entrance = "list",
   className = "",
 }: {
   posts: BlogPostSummary[];
   headingLevel?: "h2" | "h3";
   showDescription?: boolean;
+  entrance?: "list" | "story";
   className?: string;
 }) {
   const locale = useLocale();
@@ -26,7 +28,7 @@ export function BlogIndexList({
 
   useEffect(() => {
     const list = listRef.current;
-    if (!list) return;
+    if (!list || entrance !== "list") return;
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -48,8 +50,11 @@ export function BlogIndexList({
     );
 
     observer.observe(list);
-    return () => observer.disconnect();
-  }, [posts.length]);
+    return () => {
+      observer.disconnect();
+      delete list.dataset.stagger;
+    };
+  }, [entrance, posts.length]);
 
   if (!posts.length) {
     return <p className="mt-6 text-base text-muted">{blogsCopy.emptyState}</p>;
@@ -161,7 +166,8 @@ export function BlogIndexList({
           <li
             key={post.slug}
             className="blog-list-item"
-            style={{ "--blog-item-order": index } as CSSProperties}
+            data-story-enter={entrance === "story" ? "stagger" : undefined}
+            style={{ "--enter-order": index } as CSSProperties}
           >
             {isPublished ? (
               <Link
