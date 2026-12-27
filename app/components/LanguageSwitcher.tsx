@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
   return (
     <details
       ref={disclosureRef}
-      className="lang-switcher group relative h-full"
+      className="dropdown-disclosure lang-switcher group relative h-full"
       onKeyDown={(event) => {
         const disclosure = event.currentTarget;
         if (event.key !== "Escape" || !disclosure.open) return;
@@ -69,7 +69,7 @@ export function LanguageSwitcher() {
 
       <ul
         aria-label={copy.languageAria}
-        className="lang-switcher-menu absolute right-0 top-full z-50 hidden min-w-[13rem] divide-y divide-line overflow-clip border border-line bg-surface group-open:block"
+        className="dropdown-menu absolute right-0 top-full z-50 hidden min-w-[13rem] divide-y divide-line overflow-clip border border-line bg-surface group-open:block"
       >
         {SUPPORTED_LOCALES.map((loc, index) => {
           const meta = LOCALE_META[loc];
@@ -95,8 +95,8 @@ export function LanguageSwitcher() {
           return (
             <li
               key={loc}
-              className="lang-option-item"
-              style={{ "--lang-option-order": index } as CSSProperties}
+              className="dropdown-option-item"
+              style={{ "--dropdown-option-order": index } as CSSProperties}
             >
               <Link
                 to={switchLocalePath(pathname, loc, search, hash)}

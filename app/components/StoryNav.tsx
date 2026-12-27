@@ -1,5 +1,5 @@
 import { ChevronDown } from "@carbon/icons-react";
-import { useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router";
 import { getPortfolioContent } from "../data/portfolio";
 import { localizePath, stripLocalePrefix, useLocale } from "../lib/i18n";
@@ -89,14 +89,26 @@ export function StoryNav() {
     };
   }, [isHome, locale, navItems]);
 
-  const linkClassName =
+  const inlineLinkClassName =
     "story-nav-link flex min-h-11 items-center px-3 text-sm focus-visible:outline-offset-[-2px]";
+  const dropdownLinkClassName = "story-nav-link dropdown-option";
 
-  const renderLinks = (onClick?: () => void) =>
-    navItems.map((item) => {
+  const renderLinks = (options?: { inDropdown?: boolean; onClick?: () => void }) => {
+    const inDropdown = options?.inDropdown ?? false;
+    const onClick = options?.onClick;
+    const linkClassName = inDropdown ? dropdownLinkClassName : inlineLinkClassName;
+
+    return navItems.map((item, index) => {
+      const itemProps = inDropdown
+        ? {
+            className: "dropdown-option-item",
+            style: { "--dropdown-option-order": index } as CSSProperties,
+          }
+        : undefined;
+
       if (isHome) {
         return (
-          <li key={item.id}>
+          <li key={item.id} {...itemProps}>
             <a href={`#${item.id}`} className={linkClassName} onClick={onClick}>
               {item.label}
             </a>
@@ -110,7 +122,7 @@ export function StoryNav() {
         : localizePath(`/#${item.id}`, locale);
 
       return (
-        <li key={item.id}>
+        <li key={item.id} {...itemProps}>
           <Link
             to={to}
             aria-current={isBlogsItem && isBlogsIndex ? "page" : undefined}
@@ -123,6 +135,7 @@ export function StoryNav() {
         </li>
       );
     });
+  };
 
   return (
     <>
@@ -162,7 +175,7 @@ export function StoryNav() {
 
               <details
                 ref={disclosureRef}
-                className="group relative h-full lg:hidden"
+                className="dropdown-disclosure group relative h-full lg:hidden"
                 onKeyDown={(event) => {
                   const disclosure = event.currentTarget;
                   if (event.key !== "Escape" || !disclosure.open) return;
@@ -179,7 +192,7 @@ export function StoryNav() {
                   }
                 }}
               >
-                <summary className="flex h-full cursor-pointer list-none items-center gap-2 px-2 text-sm text-muted hover:text-fg focus-visible:outline-offset-[-2px] [&::-webkit-details-marker]:hidden">
+                <summary className="flex h-full cursor-pointer list-none items-center gap-2 px-2 text-sm text-muted transition-colors hover:text-fg focus-visible:outline-offset-[-2px] [&::-webkit-details-marker]:hidden">
                   {isHome ? copy.nav.sectionsMenu : copy.nav.menu}
                   <ChevronDown
                     size={16}
@@ -188,9 +201,12 @@ export function StoryNav() {
                   />
                 </summary>
 
-                <ul className="absolute right-0 top-full z-50 hidden max-h-[calc(100dvh-3.5rem)] w-44 overflow-y-auto border border-line bg-surface p-1 group-open:block">
-                  {renderLinks(() => {
-                    if (disclosureRef.current) disclosureRef.current.open = false;
+                <ul className="dropdown-menu absolute right-0 top-full z-50 hidden max-h-[calc(100dvh-3.5rem)] min-w-[11rem] overflow-clip border border-line bg-surface group-open:block">
+                  {renderLinks({
+                    inDropdown: true,
+                    onClick: () => {
+                      if (disclosureRef.current) disclosureRef.current.open = false;
+                    },
                   })}
                 </ul>
               </details>

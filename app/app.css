@@ -503,11 +503,86 @@ h1[tabindex="-1"]:focus {
   font-weight: 600;
 }
 
-/* ── Language Switcher Flag Options ── */
-.lang-option-item {
+/* ── Dropdown Disclosures ── */
+.dropdown-option-item {
   position: relative;
   overflow: clip;
 }
+
+.dropdown-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    color 180ms var(--ease-quint),
+    background-color 180ms var(--ease-quint);
+}
+
+.dropdown-option:lang(km) {
+  line-height: 1.5;
+}
+
+.dropdown-option:hover,
+.dropdown-option:focus-visible {
+  background-color: color-mix(in srgb, var(--token-fg) 5%, transparent);
+}
+
+.dropdown-option:focus-visible {
+  outline: 2px solid var(--token-accent);
+  outline-offset: -2px;
+  z-index: 3;
+}
+
+@media (max-height: 16rem) {
+  .dropdown-menu {
+    overflow-y: auto;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .dropdown-disclosure::details-content {
+    content-visibility: visible;
+  }
+
+  .dropdown-disclosure[open] .dropdown-menu {
+    animation: dropdown-menu-enter 180ms var(--ease-quint) backwards;
+  }
+
+  .dropdown-disclosure[open] .dropdown-option-item {
+    --dropdown-item-delay: calc(var(--dropdown-option-order, 0) * 70ms);
+    animation: dropdown-option-enter 300ms var(--ease-quint) var(--dropdown-item-delay) backwards;
+  }
+
+  @keyframes dropdown-menu-enter {
+    from {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes dropdown-option-enter {
+    from {
+      opacity: 0;
+      translate: 0 0.45rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+/* ── Language Switcher Flag Options ── */
 
 .lang-option {
   position: relative;
@@ -713,40 +788,9 @@ h1[tabindex="-1"]:focus {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .lang-switcher[open] .lang-switcher-menu {
-    animation: lang-menu-enter 180ms var(--ease-quint) backwards;
-  }
-
-  .lang-switcher[open] .lang-option-item {
-    --lang-item-delay: calc(var(--lang-option-order) * 70ms);
-    animation: lang-option-enter 300ms var(--ease-quint) var(--lang-item-delay) backwards;
-  }
-
   .lang-switcher[open] .lang-option-bg {
-    --lang-flag-delay: calc(var(--lang-option-order) * 95ms + 80ms);
+    --lang-flag-delay: calc(var(--dropdown-option-order, 0) * 95ms + 80ms);
     animation: lang-flag-enter 400ms var(--ease-quint) var(--lang-flag-delay) backwards;
-  }
-
-  @keyframes lang-menu-enter {
-    from {
-      opacity: 0;
-      translate: 0 -0.25rem;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
-  }
-
-  @keyframes lang-option-enter {
-    from {
-      opacity: 0;
-      translate: 0 0.45rem;
-    }
-    to {
-      opacity: 1;
-      translate: 0 0;
-    }
   }
 
   @keyframes lang-flag-enter {
