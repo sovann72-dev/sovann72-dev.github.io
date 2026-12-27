@@ -90,6 +90,9 @@ export interface PortfolioContent {
     languagesLabel: string;
     availableInPrefix: string;
     fallbackNotice: (contentLanguageName: string) => string;
+    previewImage: string;
+    imagePreviewLabel: string;
+    closePreview: string;
   };
   contact: {
     title: string;
@@ -313,6 +316,9 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       availableInPrefix: "Available in",
       fallbackNotice: (lang) =>
         `This article is not yet available in English. Showing the ${lang} version.`,
+      previewImage: "Open image preview",
+      imagePreviewLabel: "Image preview",
+      closePreview: "Close image preview",
     },
     contact: {
       title: "Contact.",
@@ -522,6 +528,9 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       availableInPrefix: "មានជាភាសា",
       fallbackNotice: (lang) =>
         `អត្ថបទនេះមិនទាន់មានជាភាសាខ្មែរទេ។ កំពុងបង្ហាញកំណែជាភាសា ${lang}។`,
+      previewImage: "បើកមើលរូបភាពពេញ",
+      imagePreviewLabel: "មើលរូបភាពពេញ",
+      closePreview: "បិទការមើលរូបភាព",
     },
     contact: {
       title: "ទំនាក់ទំនង",
@@ -731,6 +740,9 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       availableInPrefix: "Disponible en",
       fallbackNotice: (lang) =>
         `Cet article n’est pas encore disponible en français. Affichage de la version en ${lang}.`,
+      previewImage: "Ouvrir l’aperçu de l’image",
+      imagePreviewLabel: "Aperçu de l’image",
+      closePreview: "Fermer l’aperçu de l’image",
     },
     contact: {
       title: "Contact.",
