@@ -163,16 +163,10 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       playMotion: "Play background motion",
     },
     work: {
-      title: "Selected work.",
+      title: "Selected works.",
       technologyStackLabel: "Technology stack",
       emptyState: "Project case studies are being updated.",
       entries: [
-        {
-          id: "tenbox",
-          title: "Tenbox",
-          summary:
-            "A B2B wholesale marketplace in Cambodia. I worked across the Flutter app, web portals, and APIs.",
-        },
         {
           id: "lynqify",
           title: "Lynqify",
@@ -186,16 +180,16 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "A platform where passengers reserve bus seats and operators manage routes, schedules, and ticketing.",
         },
         {
+          id: "lefut",
+          title: "LeFut",
+          summary:
+            "An unpublished Flutter web app I built to split the cost of football matches.",
+        },
+        {
           id: "krubkrong",
           title: "Krubkrong",
           summary:
             "A retail POS, inventory, and e-commerce platform. I rebuilt the storefront in React and developed APIs.",
-        },
-        {
-          id: "k-inspector-app",
-          title: "K-Inspector App",
-          summary:
-            "A factory inspection app for K Cement where inspectors check machinery and track maintenance status.",
         },
         {
           id: "osia",
@@ -204,10 +198,16 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "A Taiwan-based e-commerce platform for everyday goods. I worked on its frontend as a freelance developer.",
         },
         {
-          id: "lefut",
-          title: "LeFut",
+          id: "tenbox",
+          title: "Tenbox",
           summary:
-            "An unpublished Flutter web app I built to split the cost of football matches.",
+            "A B2B wholesale marketplace in Cambodia. I worked across the Flutter app, web portals, and APIs.",
+        },
+        {
+          id: "k-inspector-app",
+          title: "K-Inspector App",
+          summary:
+            "A factory inspection app for K Cement where inspectors check machinery and track maintenance status.",
         },
         {
           id: "wmc-app",
@@ -377,12 +377,6 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       emptyState: "កំពុងធ្វើបច្ចុប្បន្នភាពករណីសិក្សាគម្រោង។",
       entries: [
         {
-          id: "tenbox",
-          title: "Tenbox",
-          summary:
-            "ទីផ្សារលក់ដុំ B2B នៅកម្ពុជា។ ខ្ញុំបានធ្វើការលើកម្មវិធី Flutter ផតថលវេប និង API នានា។",
-        },
-        {
           id: "lynqify",
           title: "Lynqify",
           summary:
@@ -395,16 +389,16 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "ប្រព័ន្ធដែលអ្នកដំណើរអាចកក់កៅអីឡានក្រុង និងក្រុមហ៊ុនដឹកជញ្ជូនអាចគ្រប់គ្រងផ្លូវធ្វើដំណើរ កាលវិភាគ និងសំបុត្រ។",
         },
         {
+          id: "lefut",
+          title: "LeFut",
+          summary:
+            "កម្មវិធីវេប Flutter ដែលមិនទាន់ផ្សព្វផ្សាយ ដែលខ្ញុំបានបង្កើតឡើងសម្រាប់បែងចែកថ្លៃលេងបាល់ទាត់។",
+        },
+        {
           id: "krubkrong",
           title: "Krubkrong",
           summary:
             "ប្រព័ន្ធ POS គ្រប់គ្រងស្តុក និងពាណិជ្ជកម្មអេឡិចត្រូនិកសម្រាប់លក់រាយ។ ខ្ញុំបានអភិវឌ្ឍហាងអនឡាញឡើងវិញដោយ React និងសរសេរ API។",
-        },
-        {
-          id: "k-inspector-app",
-          title: "K-Inspector App",
-          summary:
-            "កម្មវិធីត្រួតពិនិត្យរោងចក្រសម្រាប់ K Cement ដែលអ្នកត្រួតពិនិត្យអាចពិនិត្យគ្រឿងចក្រ និងតាមដានស្ថានភាពថែទាំ។",
         },
         {
           id: "osia",
@@ -413,10 +407,16 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិកនៅតៃវ៉ាន់សម្រាប់ទំនិញប្រើប្រាស់ប្រចាំថ្ងៃ។ ខ្ញុំបានអភិវឌ្ឍផ្នែក Frontend ក្នុងនាមជាអ្នកអភិវឌ្ឍន៍ឯករាជ្យ។",
         },
         {
-          id: "lefut",
-          title: "LeFut",
+          id: "tenbox",
+          title: "Tenbox",
           summary:
-            "កម្មវិធីវេប Flutter ដែលមិនទាន់ផ្សព្វផ្សាយ ដែលខ្ញុំបានបង្កើតឡើងសម្រាប់បែងចែកថ្លៃលេងបាល់ទាត់។",
+            "ទីផ្សារលក់ដុំ B2B នៅកម្ពុជា។ ខ្ញុំបានធ្វើការលើកម្មវិធី Flutter ផតថលវេប និង API នានា។",
+        },
+        {
+          id: "k-inspector-app",
+          title: "K-Inspector App",
+          summary:
+            "កម្មវិធីត្រួតពិនិត្យរោងចក្រសម្រាប់ K Cement ដែលអ្នកត្រួតពិនិត្យអាចពិនិត្យគ្រឿងចក្រ និងតាមដានស្ថានភាពថែទាំ។",
         },
         {
           id: "wmc-app",
@@ -586,12 +586,6 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
       emptyState: "Les études de cas sont en cours de mise à jour.",
       entries: [
         {
-          id: "tenbox",
-          title: "Tenbox",
-          summary:
-            "Place de marché B2B de vente en gros au Cambodge. J’ai travaillé sur l’application Flutter, les portails web et les API.",
-        },
-        {
           id: "lynqify",
           title: "Lynqify",
           summary:
@@ -604,16 +598,16 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Plateforme permettant aux passagers de réserver des places de bus et aux opérateurs de gérer trajets, horaires et billetterie.",
         },
         {
+          id: "lefut",
+          title: "LeFut",
+          summary:
+            "Application web Flutter non publiée que j’ai conçue pour partager les frais des matchs de football.",
+        },
+        {
           id: "krubkrong",
           title: "Krubkrong",
           summary:
             "Plateforme retail de point de vente, gestion de stock et e-commerce. J’ai reconstruit la boutique en React et développé des API.",
-        },
-        {
-          id: "k-inspector-app",
-          title: "K-Inspector App",
-          summary:
-            "Application d’inspection d’usine pour K Cement permettant aux inspecteurs de contrôler les machines et de suivre la maintenance.",
         },
         {
           id: "osia",
@@ -622,10 +616,16 @@ const PORTFOLIO_CONTENT: Record<Locale, PortfolioContent> = {
             "Plateforme e-commerce basée à Taïwan pour les produits du quotidien. J’ai travaillé sur le frontend en tant que développeur freelance.",
         },
         {
-          id: "lefut",
-          title: "LeFut",
+          id: "tenbox",
+          title: "Tenbox",
           summary:
-            "Application web Flutter non publiée que j’ai conçue pour partager les frais des matchs de football.",
+            "Place de marché B2B de vente en gros au Cambodge. J’ai travaillé sur l’application Flutter, les portails web et les API.",
+        },
+        {
+          id: "k-inspector-app",
+          title: "K-Inspector App",
+          summary:
+            "Application d’inspection d’usine pour K Cement permettant aux inspecteurs de contrôler les machines et de suivre la maintenance.",
         },
         {
           id: "wmc-app",
